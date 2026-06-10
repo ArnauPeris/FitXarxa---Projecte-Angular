@@ -12,7 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('sessios', function (Blueprint $table) {
+
             $table->id();
+
+            $table->string('titol');
+
+            $table->date('dataP');
+
+            $table->integer('places');
+
+            $table->foreignId('entrenador_id')
+                ->constrained('entrenadors')
+                ->onDelete('cascade');
+
             $table->timestamps();
         });
     }

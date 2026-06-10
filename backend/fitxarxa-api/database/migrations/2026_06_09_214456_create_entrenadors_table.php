@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('entrenadors', function (Blueprint $table) {
             $table->id();
+
+            $table->string('nom');
+
+            $table->string('cognoms');
+
+            $table->string('imatge')->nullable();
+
             $table->timestamps();
         });
     }
